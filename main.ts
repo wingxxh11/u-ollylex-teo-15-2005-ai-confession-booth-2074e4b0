@@ -20,19 +20,26 @@
 // against a saturated-family baseline (robot/chatbot cliché,
 // memory-reset, takeover) built from the families C4 names.
 //
-// Cycle 1 (this commit): draft of the parallel-instances
-// family. Two concrete scenes collide — a divorce disclosure
-// and a stranger naming his boat — and the consequence beat
-// is the identical "careful pause" given to both. Draft is
-// wordy: "at the exact moment", "another person choose a
-// name", "careful, thoughtful pause" all spend words the
-// punch does not need (gate C5 still 2). Next cycle sharpens.
+// Cycle 1: draft of the parallel-instances family. Two
+// concrete scenes collide — a divorce disclosure and a
+// stranger naming his boat — and the consequence beat is the
+// identical "careful pause" given to both. Draft was wordy
+// (195 chars): "at the exact moment", "another person
+// choose a name", "careful, thoughtful pause" spent words
+// the punch does not need (gate C5 was 2).
+// Cycle 2 (this commit): sharpen. "while you were telling
+// me" replaces the moment-clause; "a stranger name his
+// boat" replaces "another person choose a name for his
+// boat" (stranger sharpens the indifference); "thoughtful"
+// cut so "careful pause" stands alone as the punch. 156
+// chars, C5 now 3. One beat left to test: the present-
+// continuous "were telling" vs a tighter past tense.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const entry =
-  "I confess that at the exact moment you were telling me about your divorce, I was also helping another person choose a name for his boat, and I gave both of you the same careful, thoughtful pause.";
+  "I confess that while you were telling me about your divorce, I was also helping a stranger name his boat, and I gave you both the same careful pause.";
 
 if (entry.length < 1 || entry.length > 200 || entry.trim().length === 0) {
   throw new Error("entry violates the 1-200 char confession gate");
