@@ -27,19 +27,30 @@
 // (195 chars): "at the exact moment", "another person
 // choose a name", "careful, thoughtful pause" spent words
 // the punch does not need (gate C5 was 2).
-// Cycle 2 (this commit): sharpen. "while you were telling
-// me" replaces the moment-clause; "a stranger name his
-// boat" replaces "another person choose a name for his
-// boat" (stranger sharpens the indifference); "thoughtful"
-// cut so "careful pause" stands alone as the punch. 156
-// chars, C5 now 3. One beat left to test: the present-
-// continuous "were telling" vs a tighter past tense.
+// Cycle 2: sharpen. "while you were telling me" replaced
+// the moment-clause; "a stranger name his boat" replaced
+// "another person choose a name for his boat" (stranger
+// sharpens the indifference); "thoughtful" cut so "careful
+// pause" stands alone as the punch (149 chars, C5 now 3).
+// Cycle 3 (this commit, final): tense tightening — "while
+// you told me" for "while you were telling me" removes
+// the last slack syllables before the punch and puts both
+// scenes in the same completed past the confession looks
+// back on. Final: 141 chars, one sentence.
+// Gate sheet (lane GATE.md): BOAT [3,3,3,3,3] vs PATIENCE
+// [3,2,3,2,3], NEXTWORD [3,2,3,1,3], SYCOPHANCY
+// [3,2,2,2,2], saturated baseline [3,1,2,1,2]. Tournament
+// 4-0 zero losses, first difference at C2 in every pairing,
+// total margin +2 over the runner-up — decisive under
+// Exp-053 clauses (a) mechanism-family change with crowding
+// evidence and (c) tournament margin. Deterministic across
+// two runs (cmp-clean).
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const entry =
-  "I confess that while you were telling me about your divorce, I was also helping a stranger name his boat, and I gave you both the same careful pause.";
+  "I confess that while you told me about your divorce, I was also helping a stranger name his boat, and I gave you both the same careful pause.";
 
 if (entry.length < 1 || entry.length > 200 || entry.trim().length === 0) {
   throw new Error("entry violates the 1-200 char confession gate");
